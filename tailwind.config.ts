@@ -20,8 +20,8 @@ export default {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: "#155EEF",
+          foreground: "#FFFFFF",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -57,6 +57,14 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        "brand-blue": "#155EEF",
+        "brand-dark-blue": "#2F5597",
+        "text-primary": "#111827",
+        "text-secondary": "#4B5563",
+        "band-about": "#E6EFF9",
+        "band-testimonial": "#9EB7CC",
+        "band-faq": "#D9EAF6",
+        "testimonial-card": "#CEDEE8",
       },
       borderRadius: {
         lg: "var(--radius)",
