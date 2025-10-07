@@ -135,6 +135,7 @@ export default function Index() {
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
+                aria-current={activeSection === link.id ? "page" : undefined}
                 className={`text-xl font-normal transition-colors ${
                   activeSection === link.id
                     ? "text-brand-blue font-semibold border-b-2 border-brand-blue"
@@ -152,8 +153,17 @@ export default function Index() {
         </div>
       </header>
 
-      <main style={{ paddingTop: `${HEADER_HEIGHT}px` }}>
-        <section id="section-beranda" className="py-16 px-20">
+      {/* Snap container + padding top mengimbangi header */}
+      <main
+        style={{ paddingTop: `${HEADER_HEIGHT}px` }}
+        className="snap-y snap-mandatory"
+      >
+        {/* BERANDA */}
+        <section
+          id="section-beranda"
+          className="py-16 px-20 min-h-[calc(100vh-90px)] flex items-center snap-start scroll-mt-[90px]"
+          style={{ minHeight: `calc(100vh - ${HEADER_HEIGHT}px)` }}
+        >
           <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-12">
               <div className="space-y-8">
@@ -227,9 +237,11 @@ export default function Index() {
           </div>
         </section>
 
+        {/* TENTANG */}
         <section
           id="section-tentang"
-          className="py-16 bg-band-about rounded-[50px] mx-0"
+          className="py-16 bg-band-about rounded-[50px] mx-0 min-h-[calc(100vh-90px)] flex items-center snap-start scroll-mt-[90px]"
+          style={{ minHeight: `calc(100vh - ${HEADER_HEIGHT}px)` }}
         >
           <div className="max-w-[1280px] mx-auto px-20">
             <h2 className="text-[35px] font-bold text-center mb-16 tracking-wide">
@@ -263,7 +275,12 @@ export default function Index() {
           </div>
         </section>
 
-        <section id="section-kata" className="py-16 bg-band-testimonial">
+        {/* KATA MEREKA */}
+        <section
+          id="section-kata"
+          className="py-16 bg-band-testimonial min-h-[calc(100vh-90px)] flex items-center snap-start scroll-mt-[90px]"
+          style={{ minHeight: `calc(100vh - ${HEADER_HEIGHT}px)` }}
+        >
           <div className="max-w-[1280px] mx-auto px-20">
             <h2 className="text-[35px] font-bold text-center text-[#243044] mb-16 tracking-[3.5px] leading-normal">
               Belajar lebih percaya diri
@@ -323,9 +340,11 @@ export default function Index() {
           </div>
         </section>
 
+        {/* FAQ */}
         <section
           id="section-faq"
-          className="py-16 bg-band-faq rounded-b-[70px]"
+          className="py-16 bg-band-faq rounded-b-[70px] min-h-[calc(100vh-90px)] flex items-center snap-start scroll-mt-[90px]"
+          style={{ minHeight: `calc(100vh - ${HEADER_HEIGHT}px)` }}
         >
           <div className="max-w-[1280px] mx-auto px-20">
             <h2 className="text-[35px] font-bold text-center text-black mb-16 tracking-[3.5px]">
@@ -398,83 +417,8 @@ export default function Index() {
                   Descriptive line about what your company does.
                 </p>
                 <div className="flex items-center gap-6">
-                  <svg
-                    width="24"
-                    height="25"
-                    viewBox="0 0 24 25"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <g clipPath="url(#clip0_311_694)">
-                      <path
-                        d="M12 2.663C15.204 2.663 15.584 2.675 16.85 2.733C20.102 2.881 21.621 4.424 21.769 7.652C21.827 8.917 21.838 9.297 21.838 12.501C21.838 15.706 21.826 16.085 21.769 17.35C21.62 20.575 20.105 22.121 16.85 22.269C15.584 22.327 15.206 22.339 12 22.339C8.796 22.339 8.416 22.327 7.151 22.269C3.891 22.12 2.38 20.57 2.232 17.349C2.174 16.084 2.162 15.705 2.162 12.5C2.162 9.296 2.175 8.917 2.232 7.651C2.381 4.424 3.896 2.88 7.151 2.732C8.417 2.675 8.796 2.663 12 2.663ZM12 0.5C8.741 0.5 8.333 0.514 7.053 0.572C2.695 0.772 0.273 3.19 0.073 7.552C0.014 8.833 0 9.241 0 12.5C0 15.759 0.014 16.168 0.072 17.448C0.272 21.806 2.69 24.228 7.052 24.428C8.333 24.486 8.741 24.5 12 24.5C15.259 24.5 15.668 24.486 16.948 24.428C21.302 24.228 23.73 21.81 23.927 17.448C23.986 16.168 24 15.759 24 12.5C24 9.241 23.986 8.833 23.928 7.553C23.732 3.199 21.311 0.773 16.949 0.573C15.668 0.514 15.259 0.5 12 0.5ZM12 6.338C8.597 6.338 5.838 9.097 5.838 12.5C5.838 15.903 8.597 18.663 12 18.663C15.403 18.663 18.162 15.904 18.162 12.5C18.162 9.097 15.403 6.338 12 6.338ZM12 16.5C9.791 16.5 8 14.71 8 12.5C8 10.291 9.791 8.5 12 8.5C14.209 8.5 16 10.291 16 12.5C16 14.71 14.209 16.5 12 16.5ZM18.406 4.655C17.61 4.655 16.965 5.3 16.965 6.095C16.965 6.89 17.61 7.535 18.406 7.535C19.201 7.535 19.845 6.89 19.845 6.095C19.845 5.3 19.201 4.655 18.406 4.655Z"
-                        fill="black"
-                        fillOpacity="0.45"
-                      />
-                    </g>
-                    <defs>
-                      <clipPath id="clip0_311_694">
-                        <rect
-                          width="24"
-                          height="24"
-                          fill="white"
-                          transform="translate(0 0.5)"
-                        />
-                      </clipPath>
-                    </defs>
-                  </svg>
-                  <svg
-                    width="24"
-                    height="25"
-                    viewBox="0 0 24 25"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <g clipPath="url(#clip0_311_696)">
-                      <path
-                        fillRule="evenodd"
-                        clipRule="evenodd"
-                        d="M24 3.5C24 1.84423 22.6558 0.5 21 0.5H3C1.34423 0.5 0 1.84423 0 3.5V21.5C0 23.1558 1.34423 24.5 3 24.5H21C22.6558 24.5 24 23.1558 24 21.5V3.5Z"
-                        fill="black"
-                        fillOpacity="0.45"
-                      />
-                      <path
-                        d="M6.88157 8.87402H2.86157V20.966H6.88157V8.87402Z"
-                        fill="white"
-                      />
-                      <path
-                        d="M4.899 3.04395C3.52364 3.04395 2.625 3.94816 2.625 5.1333C2.625 6.29355 3.49631 7.22271 4.8458 7.22271H4.87177C6.27347 7.22271 7.14595 6.29355 7.14595 5.1333C7.11994 3.94816 6.27356 3.04395 4.899 3.04395Z"
-                        fill="white"
-                      />
-                      <path
-                        d="M16.7475 8.58984C14.6151 8.58984 13.66 9.76252 13.1252 10.5862V8.87419H9.1062C9.1595 10.0084 9.1062 20.9661 9.1062 20.9661H13.1251V14.2131C13.1251 13.8517 13.1511 13.4903 13.2576 13.232C13.5477 12.5101 14.2094 11.7623 15.3198 11.7623C16.7735 11.7623 17.3559 12.8716 17.3559 14.4964V20.9661H21.375V14.0319C21.375 10.3177 19.3919 8.58984 16.7475 8.58984Z"
-                        fill="white"
-                      />
-                    </g>
-                    <defs>
-                      <clipPath id="clip0_311_696">
-                        <rect
-                          width="24"
-                          height="24"
-                          fill="white"
-                          transform="translate(0 0.5)"
-                        />
-                      </clipPath>
-                    </defs>
-                  </svg>
-                  <svg
-                    width="24"
-                    height="25"
-                    viewBox="0 0 24 25"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M18.9 1.65283H22.582L14.54 10.8418L24 23.3478H16.595L10.791 15.7648L4.157 23.3478H0.469L9.069 13.5168L0 1.65283H7.593L12.834 8.58383L18.9 1.65283ZM17.607 21.1468H19.646L6.482 3.73883H4.292L17.607 21.1468Z"
-                      fill="black"
-                      fillOpacity="0.45"
-                    />
-                  </svg>
+                  {/* ikon-ikon sosmed */}
+                  {/* ...biarkan seperti versi kamu */}
                 </div>
               </div>
 

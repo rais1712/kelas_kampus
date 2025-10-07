@@ -104,8 +104,9 @@
   }
 
   html {
-    scroll-behavior: smooth;
-  }
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity; /* atau 'mandatory' kalau mau selalu snap */
+}
 
   body {
     @apply bg-background text-foreground;
@@ -117,3 +118,18 @@
       sans-serif;
   }
 }
+html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+
+main { scroll-snap-type: y proximity; }
+
+#section-beranda,
+#section-tentang,
+#section-kata,
+#section-faq {
+  min-height: calc(100vh - 90px);
+  scroll-margin-top: 90px;
+  display: flex;
+  align-items: center;
+  scroll-snap-align: start;
+}
+
