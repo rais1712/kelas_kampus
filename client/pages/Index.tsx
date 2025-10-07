@@ -19,7 +19,10 @@ export default function Index() {
         const element = document.getElementById(`section-${section}`);
         if (element) {
           const { offsetTop, offsetHeight } = element;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+          if (
+            scrollPosition >= offsetTop &&
+            scrollPosition < offsetTop + offsetHeight
+          ) {
             setActiveSection(section);
             break;
           }
@@ -56,19 +59,23 @@ export default function Index() {
   const features = [
     {
       title: "Soal Terbaru & Relevan",
-      description: "Soal Pilihan yang Diantaranya Diambil Dari soal Tes UTBK Tahun Sebelumnya dan Merupakan Soal Terbaik UTBK SBMPTN.",
+      description:
+        "Soal Pilihan yang Diantaranya Diambil Dari soal Tes UTBK Tahun Sebelumnya dan Merupakan Soal Terbaik UTBK SBMPTN.",
     },
     {
       title: "Pembahasan To-The-Point",
-      description: "Setiap soal dilengkapi penjelasan singkat dan ringkasan topik, jadi lebih cepat paham.",
+      description:
+        "Setiap soal dilengkapi penjelasan singkat dan ringkasan topik, jadi lebih cepat paham.",
     },
     {
       title: "Akses Fleksibel & Terjangkau",
-      description: "Soal Pilihan yang Diantaranya Diambil Dari soal Tes UTBK Tahun Sebelumnya dan Merupakan Soal Terbaik UTBK SBMPTN.",
+      description:
+        "Soal Pilihan yang Diantaranya Diambil Dari soal Tes UTBK Tahun Sebelumnya dan Merupakan Soal Terbaik UTBK SBMPTN.",
     },
     {
       title: "Rekomendasi Nilai",
-      description: "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt",
+      description:
+        "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt",
     },
   ];
 
@@ -82,22 +89,26 @@ export default function Index() {
     {
       id: "q1",
       question: "Lorem Ipsum dolor sit amet?",
-      answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sed ligula bibendum, varius purus sit amet, cursus est. Maecenas rhoncus condimentum ex eu fringilla. Sed et elit eros. Mauris blandit a nibh vel interdum. Donec lectus orci, eleifend sit amet nibh sit amet, interdum dictum magna. Etiam vel est sagittis, cursus lectus ac, consectetur nisi.",
+      answer:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sed ligula bibendum, varius purus sit amet, cursus est. Maecenas rhoncus condimentum ex eu fringilla. Sed et elit eros. Mauris blandit a nibh vel interdum. Donec lectus orci, eleifend sit amet nibh sit amet, interdum dictum magna. Etiam vel est sagittis, cursus lectus ac, consectetur nisi.",
     },
     {
       id: "q2",
       question: "Lorem Ipsum dolor sit amet?",
-      answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sed ligula bibendum, varius purus sit amet, cursus est.",
+      answer:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sed ligula bibendum, varius purus sit amet, cursus est.",
     },
     {
       id: "q3",
       question: "Lorem Ipsum dolor sit amet?",
-      answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sed ligula bibendum, varius purus sit amet, cursus est.",
+      answer:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sed ligula bibendum, varius purus sit amet, cursus est.",
     },
     {
       id: "q4",
       question: "Lorem Ipsum dolor sit amet?",
-      answer: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sed ligula bibendum, varius purus sit amet, cursus est.",
+      answer:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sed ligula bibendum, varius purus sit amet, cursus est.",
     },
   ];
 
@@ -147,10 +158,13 @@ export default function Index() {
             <div className="lg:col-span-7 space-y-12">
               <div className="space-y-8">
                 <h1 className="text-5xl font-bold text-black leading-[65px]">
-                  Tryout SNBT 2026<br />Menuju PTN Impianmu!
+                  Tryout SNBT 2026
+                  <br />
+                  Menuju PTN Impianmu!
                 </h1>
                 <p className="text-[23px] text-[#243044] leading-10 tracking-wide max-w-[618px]">
-                  Belajar efektif, nilai maksimal. Mulai dari Try Out Online sekarang juga!
+                  Belajar efektif, nilai maksimal. Mulai dari Try Out Online
+                  sekarang juga!
                 </p>
               </div>
               <button
@@ -196,29 +210,50 @@ export default function Index() {
                 <div className="w-1.5 h-1.5 bg-brand-dark-blue rounded-full absolute top-0 left-0"></div>
               </div>
               <div className="absolute bottom-32 -left-12 w-10 h-10 bg-[#EC8C1C] rounded-full flex items-center justify-center">
-                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M13 0.874252L25.8212 9.20833L23.8333 10.5008V17.3333H21.6667V11.9091L20.5833 12.6133V18.9583C20.5833 20.5508 19.4848 21.7913 18.1426 22.5756C16.7722 23.374 14.9522 23.8323 13 23.8323C11.0478 23.8323 9.22674 23.374 7.85741 22.5756C6.51407 21.7913 5.41666 20.5498 5.41666 18.9573V12.6133L0.178741 9.20833L13 0.874252ZM7.58332 14.0216V18.9583C7.58332 19.4599 7.94082 20.1143 8.94941 20.7025C9.93307 21.2767 11.362 21.6667 13 21.6667C14.638 21.6667 16.0669 21.2767 17.0506 20.7025C18.0602 20.1143 18.4156 19.4599 18.4156 18.9583V14.0216L12.9989 17.5424L7.58332 14.0216ZM21.8454 9.20833L13 3.45909L4.15458 9.20833L13 14.9576L21.8454 9.20833Z" fill="black"/>
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 26 26"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M13 0.874252L25.8212 9.20833L23.8333 10.5008V17.3333H21.6667V11.9091L20.5833 12.6133V18.9583C20.5833 20.5508 19.4848 21.7913 18.1426 22.5756C16.7722 23.374 14.9522 23.8323 13 23.8323C11.0478 23.8323 9.22674 23.374 7.85741 22.5756C6.51407 21.7913 5.41666 20.5498 5.41666 18.9573V12.6133L0.178741 9.20833L13 0.874252ZM7.58332 14.0216V18.9583C7.58332 19.4599 7.94082 20.1143 8.94941 20.7025C9.93307 21.2767 11.362 21.6667 13 21.6667C14.638 21.6667 16.0669 21.2767 17.0506 20.7025C18.0602 20.1143 18.4156 19.4599 18.4156 18.9583V14.0216L12.9989 17.5424L7.58332 14.0216ZM21.8454 9.20833L13 3.45909L4.15458 9.20833L13 14.9576L21.8454 9.20833Z"
+                    fill="black"
+                  />
                 </svg>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="section-tentang" className="py-16 bg-band-about rounded-[50px] mx-0">
+        <section
+          id="section-tentang"
+          className="py-16 bg-band-about rounded-[50px] mx-0"
+        >
           <div className="max-w-[1280px] mx-auto px-20">
             <h2 className="text-[35px] font-bold text-center mb-16 tracking-wide">
-              Kenapa <span className="bg-gradient-to-br from-[#243044] to-[#5A78AA] bg-clip-text text-transparent">Kelas Kampus</span> pilihan terbaik?
+              Kenapa{" "}
+              <span className="bg-gradient-to-br from-[#243044] to-[#5A78AA] bg-clip-text text-transparent">
+                Kelas Kampus
+              </span>{" "}
+              pilihan terbaik?
             </h2>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
               {features.map((feature, idx) => (
-                <div key={idx} className="flex flex-col items-center text-center space-y-4">
+                <div
+                  key={idx}
+                  className="flex flex-col items-center text-center space-y-4"
+                >
                   <img
                     src="https://api.builder.io/api/v1/image/assets/TEMP/c943f134a653c60e0e60ae4c6625a90acf9b38f9?width=142"
                     alt="Feature icon"
                     className="w-[71px] h-[71px]"
                   />
-                  <h3 className="text-xl font-bold text-black">{feature.title}</h3>
+                  <h3 className="text-xl font-bold text-black">
+                    {feature.title}
+                  </h3>
                   <p className="text-base text-black tracking-wide leading-normal">
                     {feature.description}
                   </p>
@@ -231,15 +266,36 @@ export default function Index() {
         <section id="section-kata" className="py-16 bg-band-testimonial">
           <div className="max-w-[1280px] mx-auto px-20">
             <h2 className="text-[35px] font-bold text-center text-[#243044] mb-16 tracking-[3.5px] leading-normal">
-              Belajar lebih percaya diri<br />dari <span className="text-[#243044]">pengalaman nyata</span> pengguna
+              Belajar lebih percaya diri
+              <br />
+              dari <span className="text-[#243044]">pengalaman nyata</span>{" "}
+              pengguna
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {testimonials.slice(0, 6).map((testimonial, idx) => (
-                <div key={idx} className="bg-testimonial-card rounded-[35px] p-8 space-y-6">
-                  <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="22" cy="22" r="21.5" stroke="white" strokeOpacity="0.61"/>
-                    <path d="M29.9157 30.6212C30.4224 30.6212 30.9084 30.4347 31.2667 30.1027C31.625 29.7707 31.8263 29.3204 31.8263 28.8509V24.5278C31.8263 24.0583 31.625 23.608 31.2667 23.276C30.9084 22.944 30.4224 22.7575 29.9157 22.7575H27.2637C27.2637 22.1355 27.3032 21.5136 27.3822 20.8916C27.5006 20.2331 27.6981 19.6477 27.9745 19.1355C28.2509 18.6233 28.6069 18.2202 29.0425 17.9264C29.4756 17.5971 30.0284 17.4324 30.7009 17.4324V14.6885C29.5953 14.6885 28.6273 14.908 27.7968 15.347C26.972 15.7805 26.2634 16.3808 25.7237 17.1032C25.1804 17.8983 24.7803 18.7701 24.5391 19.6843C24.2953 20.6929 24.1761 21.7239 24.1838 22.7575V28.8509C24.1838 29.3204 24.3851 29.7707 24.7434 30.1027C25.1017 30.4347 25.5877 30.6212 26.0944 30.6212H29.9157ZM18.4519 30.6212C18.9586 30.6212 19.4446 30.4347 19.8029 30.1027C20.1612 29.7707 20.3625 29.3204 20.3625 28.8509V24.5278C20.3625 24.0583 20.1612 23.608 19.8029 23.276C19.4446 22.944 18.9586 22.7575 18.4519 22.7575H15.7999C15.7999 22.1355 15.8394 21.5136 15.9184 20.8916C16.0381 20.2331 16.2355 19.6477 16.5107 19.1355C16.7871 18.6233 17.1431 18.2202 17.5787 17.9264C18.0118 17.5971 18.5646 17.4324 19.2371 17.4324V14.6885C18.1315 14.6885 17.1635 14.908 16.333 15.347C15.5082 15.7805 14.7996 16.3808 14.2599 17.1032C13.7166 17.8983 13.3165 18.7701 13.0753 19.6843C12.8315 20.6929 12.7123 21.7239 12.72 22.7575V28.8509C12.72 29.3204 12.9213 29.7707 13.2796 30.1027C13.6379 30.4347 14.1239 30.6212 14.6306 30.6212H18.4519Z" fill="#295782"/>
+                <div
+                  key={idx}
+                  className="bg-testimonial-card rounded-[35px] p-8 space-y-6"
+                >
+                  <svg
+                    width="44"
+                    height="44"
+                    viewBox="0 0 44 44"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="22"
+                      cy="22"
+                      r="21.5"
+                      stroke="white"
+                      strokeOpacity="0.61"
+                    />
+                    <path
+                      d="M29.9157 30.6212C30.4224 30.6212 30.9084 30.4347 31.2667 30.1027C31.625 29.7707 31.8263 29.3204 31.8263 28.8509V24.5278C31.8263 24.0583 31.625 23.608 31.2667 23.276C30.9084 22.944 30.4224 22.7575 29.9157 22.7575H27.2637C27.2637 22.1355 27.3032 21.5136 27.3822 20.8916C27.5006 20.2331 27.6981 19.6477 27.9745 19.1355C28.2509 18.6233 28.6069 18.2202 29.0425 17.9264C29.4756 17.5971 30.0284 17.4324 30.7009 17.4324V14.6885C29.5953 14.6885 28.6273 14.908 27.7968 15.347C26.972 15.7805 26.2634 16.3808 25.7237 17.1032C25.1804 17.8983 24.7803 18.7701 24.5391 19.6843C24.2953 20.6929 24.1761 21.7239 24.1838 22.7575V28.8509C24.1838 29.3204 24.3851 29.7707 24.7434 30.1027C25.1017 30.4347 25.5877 30.6212 26.0944 30.6212H29.9157ZM18.4519 30.6212C18.9586 30.6212 19.4446 30.4347 19.8029 30.1027C20.1612 29.7707 20.3625 29.3204 20.3625 28.8509V24.5278C20.3625 24.0583 20.1612 23.608 19.8029 23.276C19.4446 22.944 18.9586 22.7575 18.4519 22.7575H15.7999C15.7999 22.1355 15.8394 21.5136 15.9184 20.8916C16.0381 20.2331 16.2355 19.6477 16.5107 19.1355C16.7871 18.6233 17.1431 18.2202 17.5787 17.9264C18.0118 17.5971 18.5646 17.4324 19.2371 17.4324V14.6885C18.1315 14.6885 17.1635 14.908 16.333 15.347C15.5082 15.7805 14.7996 16.3808 14.2599 17.1032C13.7166 17.8983 13.3165 18.7701 13.0753 19.6843C12.8315 20.6929 12.7123 21.7239 12.72 22.7575V28.8509C12.72 29.3204 12.9213 29.7707 13.2796 30.1027C13.6379 30.4347 14.1239 30.6212 14.6306 30.6212H18.4519Z"
+                      fill="#295782"
+                    />
                   </svg>
 
                   <p className="text-base text-black tracking-wide leading-normal">
@@ -253,8 +309,12 @@ export default function Index() {
                       className="w-11 h-11 rounded-full"
                     />
                     <div>
-                      <div className="text-base font-semibold text-black">{testimonial.name}</div>
-                      <div className="text-base text-black">{testimonial.school}</div>
+                      <div className="text-base font-semibold text-black">
+                        {testimonial.name}
+                      </div>
+                      <div className="text-base text-black">
+                        {testimonial.school}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -263,7 +323,10 @@ export default function Index() {
           </div>
         </section>
 
-        <section id="section-faq" className="py-16 bg-band-faq rounded-b-[70px]">
+        <section
+          id="section-faq"
+          className="py-16 bg-band-faq rounded-b-[70px]"
+        >
           <div className="max-w-[1280px] mx-auto px-20">
             <h2 className="text-[35px] font-bold text-center text-black mb-16 tracking-[3.5px]">
               FREQUENTLY ASK QUESTION (FAQ)
@@ -291,7 +354,9 @@ export default function Index() {
                     </button>
                     <div
                       className={`transition-all duration-250 ${
-                        openFaqId === faq.id ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                        openFaqId === faq.id
+                          ? "max-h-96 opacity-100"
+                          : "max-h-0 opacity-0"
                       } overflow-hidden`}
                     >
                       <div className="px-6 pb-6">
@@ -319,47 +384,104 @@ export default function Index() {
         <footer className="py-16 px-20 border-t border-black/10">
           <div className="max-w-[1280px] mx-auto">
             <div className="text-center mb-4">
-              <span className="text-base font-bold text-black tracking-wide">HUB</span>
+              <span className="text-base font-bold text-black tracking-wide">
+                HUB
+              </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-12 pt-8">
               <div className="space-y-6">
-                <h3 className="text-2xl font-semibold text-black">Kelas Kampus</h3>
+                <h3 className="text-2xl font-semibold text-black">
+                  Kelas Kampus
+                </h3>
                 <p className="text-base text-black/55">
                   Descriptive line about what your company does.
                 </p>
                 <div className="flex items-center gap-6">
-                  <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg
+                    width="24"
+                    height="25"
+                    viewBox="0 0 24 25"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
                     <g clipPath="url(#clip0_311_694)">
-                      <path d="M12 2.663C15.204 2.663 15.584 2.675 16.85 2.733C20.102 2.881 21.621 4.424 21.769 7.652C21.827 8.917 21.838 9.297 21.838 12.501C21.838 15.706 21.826 16.085 21.769 17.35C21.62 20.575 20.105 22.121 16.85 22.269C15.584 22.327 15.206 22.339 12 22.339C8.796 22.339 8.416 22.327 7.151 22.269C3.891 22.12 2.38 20.57 2.232 17.349C2.174 16.084 2.162 15.705 2.162 12.5C2.162 9.296 2.175 8.917 2.232 7.651C2.381 4.424 3.896 2.88 7.151 2.732C8.417 2.675 8.796 2.663 12 2.663ZM12 0.5C8.741 0.5 8.333 0.514 7.053 0.572C2.695 0.772 0.273 3.19 0.073 7.552C0.014 8.833 0 9.241 0 12.5C0 15.759 0.014 16.168 0.072 17.448C0.272 21.806 2.69 24.228 7.052 24.428C8.333 24.486 8.741 24.5 12 24.5C15.259 24.5 15.668 24.486 16.948 24.428C21.302 24.228 23.73 21.81 23.927 17.448C23.986 16.168 24 15.759 24 12.5C24 9.241 23.986 8.833 23.928 7.553C23.732 3.199 21.311 0.773 16.949 0.573C15.668 0.514 15.259 0.5 12 0.5ZM12 6.338C8.597 6.338 5.838 9.097 5.838 12.5C5.838 15.903 8.597 18.663 12 18.663C15.403 18.663 18.162 15.904 18.162 12.5C18.162 9.097 15.403 6.338 12 6.338ZM12 16.5C9.791 16.5 8 14.71 8 12.5C8 10.291 9.791 8.5 12 8.5C14.209 8.5 16 10.291 16 12.5C16 14.71 14.209 16.5 12 16.5ZM18.406 4.655C17.61 4.655 16.965 5.3 16.965 6.095C16.965 6.89 17.61 7.535 18.406 7.535C19.201 7.535 19.845 6.89 19.845 6.095C19.845 5.3 19.201 4.655 18.406 4.655Z" fill="black" fillOpacity="0.45"/>
+                      <path
+                        d="M12 2.663C15.204 2.663 15.584 2.675 16.85 2.733C20.102 2.881 21.621 4.424 21.769 7.652C21.827 8.917 21.838 9.297 21.838 12.501C21.838 15.706 21.826 16.085 21.769 17.35C21.62 20.575 20.105 22.121 16.85 22.269C15.584 22.327 15.206 22.339 12 22.339C8.796 22.339 8.416 22.327 7.151 22.269C3.891 22.12 2.38 20.57 2.232 17.349C2.174 16.084 2.162 15.705 2.162 12.5C2.162 9.296 2.175 8.917 2.232 7.651C2.381 4.424 3.896 2.88 7.151 2.732C8.417 2.675 8.796 2.663 12 2.663ZM12 0.5C8.741 0.5 8.333 0.514 7.053 0.572C2.695 0.772 0.273 3.19 0.073 7.552C0.014 8.833 0 9.241 0 12.5C0 15.759 0.014 16.168 0.072 17.448C0.272 21.806 2.69 24.228 7.052 24.428C8.333 24.486 8.741 24.5 12 24.5C15.259 24.5 15.668 24.486 16.948 24.428C21.302 24.228 23.73 21.81 23.927 17.448C23.986 16.168 24 15.759 24 12.5C24 9.241 23.986 8.833 23.928 7.553C23.732 3.199 21.311 0.773 16.949 0.573C15.668 0.514 15.259 0.5 12 0.5ZM12 6.338C8.597 6.338 5.838 9.097 5.838 12.5C5.838 15.903 8.597 18.663 12 18.663C15.403 18.663 18.162 15.904 18.162 12.5C18.162 9.097 15.403 6.338 12 6.338ZM12 16.5C9.791 16.5 8 14.71 8 12.5C8 10.291 9.791 8.5 12 8.5C14.209 8.5 16 10.291 16 12.5C16 14.71 14.209 16.5 12 16.5ZM18.406 4.655C17.61 4.655 16.965 5.3 16.965 6.095C16.965 6.89 17.61 7.535 18.406 7.535C19.201 7.535 19.845 6.89 19.845 6.095C19.845 5.3 19.201 4.655 18.406 4.655Z"
+                        fill="black"
+                        fillOpacity="0.45"
+                      />
                     </g>
                     <defs>
                       <clipPath id="clip0_311_694">
-                        <rect width="24" height="24" fill="white" transform="translate(0 0.5)"/>
+                        <rect
+                          width="24"
+                          height="24"
+                          fill="white"
+                          transform="translate(0 0.5)"
+                        />
                       </clipPath>
                     </defs>
                   </svg>
-                  <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg
+                    width="24"
+                    height="25"
+                    viewBox="0 0 24 25"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
                     <g clipPath="url(#clip0_311_696)">
-                      <path fillRule="evenodd" clipRule="evenodd" d="M24 3.5C24 1.84423 22.6558 0.5 21 0.5H3C1.34423 0.5 0 1.84423 0 3.5V21.5C0 23.1558 1.34423 24.5 3 24.5H21C22.6558 24.5 24 23.1558 24 21.5V3.5Z" fill="black" fillOpacity="0.45"/>
-                      <path d="M6.88157 8.87402H2.86157V20.966H6.88157V8.87402Z" fill="white"/>
-                      <path d="M4.899 3.04395C3.52364 3.04395 2.625 3.94816 2.625 5.1333C2.625 6.29355 3.49631 7.22271 4.8458 7.22271H4.87177C6.27347 7.22271 7.14595 6.29355 7.14595 5.1333C7.11994 3.94816 6.27356 3.04395 4.899 3.04395Z" fill="white"/>
-                      <path d="M16.7475 8.58984C14.6151 8.58984 13.66 9.76252 13.1252 10.5862V8.87419H9.1062C9.1595 10.0084 9.1062 20.9661 9.1062 20.9661H13.1251V14.2131C13.1251 13.8517 13.1511 13.4903 13.2576 13.232C13.5477 12.5101 14.2094 11.7623 15.3198 11.7623C16.7735 11.7623 17.3559 12.8716 17.3559 14.4964V20.9661H21.375V14.0319C21.375 10.3177 19.3919 8.58984 16.7475 8.58984Z" fill="white"/>
+                      <path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M24 3.5C24 1.84423 22.6558 0.5 21 0.5H3C1.34423 0.5 0 1.84423 0 3.5V21.5C0 23.1558 1.34423 24.5 3 24.5H21C22.6558 24.5 24 23.1558 24 21.5V3.5Z"
+                        fill="black"
+                        fillOpacity="0.45"
+                      />
+                      <path
+                        d="M6.88157 8.87402H2.86157V20.966H6.88157V8.87402Z"
+                        fill="white"
+                      />
+                      <path
+                        d="M4.899 3.04395C3.52364 3.04395 2.625 3.94816 2.625 5.1333C2.625 6.29355 3.49631 7.22271 4.8458 7.22271H4.87177C6.27347 7.22271 7.14595 6.29355 7.14595 5.1333C7.11994 3.94816 6.27356 3.04395 4.899 3.04395Z"
+                        fill="white"
+                      />
+                      <path
+                        d="M16.7475 8.58984C14.6151 8.58984 13.66 9.76252 13.1252 10.5862V8.87419H9.1062C9.1595 10.0084 9.1062 20.9661 9.1062 20.9661H13.1251V14.2131C13.1251 13.8517 13.1511 13.4903 13.2576 13.232C13.5477 12.5101 14.2094 11.7623 15.3198 11.7623C16.7735 11.7623 17.3559 12.8716 17.3559 14.4964V20.9661H21.375V14.0319C21.375 10.3177 19.3919 8.58984 16.7475 8.58984Z"
+                        fill="white"
+                      />
                     </g>
                     <defs>
                       <clipPath id="clip0_311_696">
-                        <rect width="24" height="24" fill="white" transform="translate(0 0.5)"/>
+                        <rect
+                          width="24"
+                          height="24"
+                          fill="white"
+                          transform="translate(0 0.5)"
+                        />
                       </clipPath>
                     </defs>
                   </svg>
-                  <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M18.9 1.65283H22.582L14.54 10.8418L24 23.3478H16.595L10.791 15.7648L4.157 23.3478H0.469L9.069 13.5168L0 1.65283H7.593L12.834 8.58383L18.9 1.65283ZM17.607 21.1468H19.646L6.482 3.73883H4.292L17.607 21.1468Z" fill="black" fillOpacity="0.45"/>
+                  <svg
+                    width="24"
+                    height="25"
+                    viewBox="0 0 24 25"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M18.9 1.65283H22.582L14.54 10.8418L24 23.3478H16.595L10.791 15.7648L4.157 23.3478H0.469L9.069 13.5168L0 1.65283H7.593L12.834 8.58383L18.9 1.65283ZM17.607 21.1468H19.646L6.482 3.73883H4.292L17.607 21.1468Z"
+                      fill="black"
+                      fillOpacity="0.45"
+                    />
                   </svg>
                 </div>
               </div>
 
               <div className="space-y-4">
-                <h4 className="text-base font-semibold text-black mb-6">Features</h4>
+                <h4 className="text-base font-semibold text-black mb-6">
+                  Features
+                </h4>
                 <div className="space-y-2">
                   <p className="text-base text-black/55">Core features</p>
                   <p className="text-base text-black/55">Pro experience</p>
@@ -368,7 +490,9 @@ export default function Index() {
               </div>
 
               <div className="space-y-4">
-                <h4 className="text-base font-semibold text-black mb-6">Learn more</h4>
+                <h4 className="text-base font-semibold text-black mb-6">
+                  Learn more
+                </h4>
                 <div className="space-y-2">
                   <p className="text-base text-black/55">Blog</p>
                   <p className="text-base text-black/55">Case studies</p>
@@ -378,7 +502,9 @@ export default function Index() {
               </div>
 
               <div className="space-y-4">
-                <h4 className="text-base font-semibold text-black mb-6">Support</h4>
+                <h4 className="text-base font-semibold text-black mb-6">
+                  Support
+                </h4>
                 <div className="space-y-2">
                   <p className="text-base text-black/55">Contact</p>
                   <p className="text-base text-black/55">Support</p>
