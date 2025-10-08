@@ -1,5 +1,6 @@
 /** @import must precede all other statements */
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -132,4 +133,3 @@ main { scroll-snap-type: y proximity; }
   align-items: center;
   scroll-snap-align: start;
 }
-
