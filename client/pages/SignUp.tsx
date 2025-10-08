@@ -29,7 +29,10 @@ export default function SignUp() {
             <div className="w-[26px] h-[22px] rounded-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center">
               <div className="w-3 h-3 bg-white rounded-full"></div>
             </div>
-            <span className="text-[13px] font-bold" style={{ fontFamily: 'Lora, serif' }}>
+            <span
+              className="text-[13px] font-bold"
+              style={{ fontFamily: "Lora, serif" }}
+            >
               KelasKampus
             </span>
           </div>
@@ -107,7 +110,9 @@ export default function SignUp() {
                 <div className="w-full border-t border-black/50"></div>
               </div>
               <div className="relative flex justify-center text-[12px]">
-                <span className="bg-white px-3 text-black/74 font-light">atau</span>
+                <span className="bg-white px-3 text-black/74 font-light">
+                  atau
+                </span>
               </div>
             </div>
 

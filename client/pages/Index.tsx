@@ -148,7 +148,10 @@ export default function Index() {
             ))}
           </nav>
 
-          <Link to="/signin" className="bg-brand-dark-blue text-white px-8 py-2.5 rounded-md text-base font-medium hover:opacity-90 transition-opacity">
+          <Link
+            to="/signin"
+            className="bg-brand-dark-blue text-white px-8 py-2.5 rounded-md text-base font-medium hover:opacity-90 transition-opacity"
+          >
             Masuk
           </Link>
         </div>
