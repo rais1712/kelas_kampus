@@ -125,7 +125,7 @@ export default function SignIn() {
               Masuk dengan Akun Google
             </Button>
 
-            {/* Sign Up Link */}
+            {/* Sign Up Link (mobile only) */}
             <div className="mt-auto pt-8 text-center md:hidden">
               <p className="text-[11px]">
                 Belum punya akun?{" "}
@@ -135,6 +135,16 @@ export default function SignIn() {
               </p>
             </div>
           </form>
+
+          {/* Sign Up Link (desktop) */}
+          <div className="mt-6 hidden md:flex items-center justify-start">
+            <p className="text-[12px]">
+              Belum punya akun?{" "}
+              <Link to="/signup" className="font-bold text-[#295782]">
+                Daftar Sekarang
+              </Link>
+            </p>
+          </div>
         </div>
 
         {/* Right side - Image */}
