@@ -11,11 +11,28 @@ export default function SignUp() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Sign up:", { name, email, password, confirmPassword });
-    // Navigate to dashboard after successful signup
-    navigate("/dashboard");
+    if (password !== confirmPassword) {
+      alert("Password dan konfirmasi tidak sama");
+      return;
+    }
+
+    try {
+      const res = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password, full_name: name }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json?.error || "Signup failed");
+      // signup may require email confirmation; attempt to navigate to signin
+      alert("Pendaftaran berhasil. Silakan cek email jika perlu konfirmasi. Anda akan diarahkan ke halaman masuk.");
+      navigate("/signin");
+    } catch (err: any) {
+      console.error(err);
+      alert(err.message || "Signup error");
+    }
   };
 
   const handleGoogleSignUp = () => {
