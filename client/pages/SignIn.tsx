@@ -10,11 +10,26 @@ export default function SignIn() {
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Sign in:", { email, password, rememberMe });
-    // Navigate to dashboard after successful login
-    navigate("/dashboard");
+    try {
+      const res = await fetch("/api/auth/signin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json?.error || "Signin failed");
+      // json.data contains session
+      const session = json.data?.session ?? json.data;
+      if (session?.access_token) {
+        localStorage.setItem("sb_token", session.access_token);
+      }
+      navigate("/dashboard");
+    } catch (err: any) {
+      console.error(err);
+      alert(err.message || "Login error");
+    }
   };
 
   const handleGoogleSignIn = () => {
