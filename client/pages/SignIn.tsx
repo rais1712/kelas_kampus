@@ -137,7 +137,7 @@ export default function SignIn() {
             {/* Google Sign In */}
             <Button
               type="button"
-              onClick={handleGoogleSignIn}
+              onClick={() => { window.location.href = '/api/auth/google?redirect_to=' + encodeURIComponent(window.location.origin + '/auth/callback'); }}
               className="w-full h-[48px] rounded-[10px] bg-[#89B1C7] hover:bg-[#89B1C7]/90 text-white text-[17px] font-medium"
             >
               Masuk dengan Akun Google
