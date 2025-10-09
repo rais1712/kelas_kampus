@@ -20,5 +20,11 @@ export function createServer() {
 
   app.get("/api/demo", handleDemo);
 
+  // Auth placeholder routes using Supabase anon key (for dev/testing only)
+  app.post("/api/auth/signup", handleSignup);
+  app.post("/api/auth/signin", handleSignin);
+  app.get("/api/auth/google", handleGoogle);
+  app.get("/api/auth/me", handleMe);
+
   return app;
 }
