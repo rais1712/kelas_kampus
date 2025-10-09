@@ -139,7 +139,7 @@ export default function SignUp() {
             {/* Google Sign Up */}
             <Button
               type="button"
-              onClick={handleGoogleSignUp}
+              onClick={() => { window.location.href = '/api/auth/google?redirect_to=' + encodeURIComponent(window.location.origin + '/auth/callback'); }}
               className="w-full h-[48px] rounded-[10px] bg-[#89B1C7]/50 hover:bg-[#89B1C7]/60 text-black text-[15px] font-medium flex items-center justify-center gap-3"
             >
               <svg
