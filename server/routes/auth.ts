@@ -13,8 +13,17 @@ export const handleSignup: RequestHandler = async (req, res) => {
   }
 
   try {
-    const { data, error } = await supabase.auth.signUp({ email, password }, { data: { full_name } });
+    const { data, error } = await supabase.auth.signUp({ email, password });
     if (error) return res.status(400).json({ error: error.message });
+    // attempt to create profile row if user created
+    try {
+      const userId = (data as any)?.user?.id;
+      if (userId && full_name) {
+        await supabase.from("profiles").insert({ id: userId, full_name, user_id: userId, created_at: new Date() });
+      }
+    } catch (e) {
+      // ignore profile creation errors in this dev placeholder
+    }
     res.json({ data });
   } catch (err: any) {
     res.status(500).json({ error: err.message || String(err) });
