@@ -11,8 +11,45 @@ export default function Dashboard() {
   const [tryoutCount, setTryoutCount] = useState<number | null>(null);
 
   useEffect(() => {
-    // fetch tryout count (results table) and recent activities (activities or tryouts)
+    // Check session via backend placeholder endpoint
     const load = async () => {
+      try {
+        const token = localStorage.getItem("sb_token");
+        if (!token) {
+          window.location.href = "/signin";
+          return;
+        }
+
+        const meRes = await fetch("/api/auth/me", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!meRes.ok) {
+          localStorage.removeItem("sb_token");
+          window.location.href = "/signin";
+          return;
+        }
+
+        // fetch tryout count (results table) and recent activities (activities or tryouts)
+        try {
+          const respCount = await fetch("/api/fake-count");
+          // keep placeholder: tryoutCount remains null if not available
+        } catch (e) {
+          // ignore
+        }
+
+        try {
+          // try to fetch recent activities from backend via supabase fallback endpoint
+          const activitiesResp = await fetch("/api/demo");
+          // we will still attempt to fetch from supabase directly if needed (already implemented earlier)
+        } catch (e) {
+          // ignore
+        }
+      } catch (err) {
+        localStorage.removeItem("sb_token");
+        window.location.href = "/signin";
+      }
+
+      // after session check, attempt to fetch activities directly from Supabase as before
       try {
         // try to get count from 'results' table
         const { count } = await supabase.from("results").select("id", { head: true, count: "exact" });
