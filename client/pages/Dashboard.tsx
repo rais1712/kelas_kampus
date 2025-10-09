@@ -1,35 +1,103 @@
 import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, FileText, CheckCircle, Clock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { supabase } from "@/lib/supabase";
 
 export default function Dashboard() {
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [activities, setActivities] = useState<any[]>([]);
+  const [tryoutCount, setTryoutCount] = useState<number | null>(null);
 
-  const activities = [
-    {
-      id: 1,
-      title: "Tryout UTBK 2024 - Tes Potensi Skolastik",
-      date: "2 hari yang lalu",
-      status: "Selesai",
-      statusColor: "bg-[#89B1C7]",
-      score: "Skor: 85",
-      iconBg: "linear-gradient(135deg, rgba(0, 0, 0, 0.00) 0%, #A4F4CF 100%)",
-      icon: <CheckCircle className="w-6 h-6 text-[#334155]" />,
-      action: "Review Hasil",
-    },
-    {
-      id: 2,
-      title: "Tryout UTBK 2024 - Literasi Bahasa Indonesia",
-      date: "5 hari yang lalu",
-      status: "Berlangsung",
-      statusColor: "bg-[#F3F4F6] border border-[#E5E7EB] text-[#314158]",
-      score: "Progress: 60%",
-      iconBg: "linear-gradient(135deg, rgba(0, 0, 0, 0.00) 0%, #FFD6A7 100%)",
-      icon: <Clock className="w-6 h-6 text-[#334155]" />,
-      action: "Lanjutkan",
-    },
-  ];
+  useEffect(() => {
+    // fetch tryout count (results table) and recent activities (activities or tryouts)
+    const load = async () => {
+      try {
+        // try to get count from 'results' table
+        const { count } = await supabase.from("results").select("id", { head: true, count: "exact" });
+        if (typeof count === "number") {
+          setTryoutCount(count);
+        }
+      } catch (e) {
+        // ignore
+      }
+
+      try {
+        // try to fetch recent activities from 'activities' table first
+        let resp = await supabase.from("activities").select("*").order("created_at", { ascending: false }).limit(6);
+        if (resp.error || !resp.data) {
+          // fallback to 'tryouts' table
+          resp = await supabase.from("tryouts").select("*").order("created_at", { ascending: false }).limit(6);
+        }
+
+        const rows = resp.data ?? [];
+        const mapped = rows.map((r: any, idx: number) => {
+          const title = r.title || r.name || r.tryout_name || "Tryout";
+          const created = r.created_at || r.started_at || r.updated_at || null;
+          const date = created ? humanizeDate(created) : "-";
+          const status = r.status || (r.progress && r.progress < 100 ? "Berlangsung" : "Selesai");
+          const score = r.score ? `Skor: ${r.score}` : r.progress ? `Progress: ${r.progress}%` : "";
+          const iconBg = idx === 0 ? "linear-gradient(135deg, rgba(0, 0, 0, 0.00) 0%, #A4F4CF 100%)" : "linear-gradient(135deg, rgba(0, 0, 0, 0.00) 0%, #FFD6A7 100%)";
+          const icon = idx === 0 ? <CheckCircle className="w-6 h-6 text-[#334155]" /> : <Clock className="w-6 h-6 text-[#334155]" />;
+          const action = status === "Selesai" ? "Review Hasil" : "Lanjutkan";
+          return {
+            id: r.id ?? idx,
+            title,
+            date,
+            status,
+            statusColor: status === "Selesai" ? "bg-[#89B1C7]" : "bg-[#F3F4F6] border border-[#E5E7EB] text-[#314158]",
+            score,
+            iconBg,
+            icon,
+            action,
+          };
+        });
+
+        setActivities(mapped.length ? mapped : [
+          {
+            id: 1,
+            title: "Tryout UTBK 2024 - Tes Potensi Skolastik",
+            date: "2 hari yang lalu",
+            status: "Selesai",
+            statusColor: "bg-[#89B1C7]",
+            score: "Skor: 85",
+            iconBg: "linear-gradient(135deg, rgba(0, 0, 0, 0.00) 0%, #A4F4CF 100%)",
+            icon: <CheckCircle className="w-6 h-6 text-[#334155]" />,
+            action: "Review Hasil",
+          },
+          {
+            id: 2,
+            title: "Tryout UTBK 2024 - Literasi Bahasa Indonesia",
+            date: "5 hari yang lalu",
+            status: "Berlangsung",
+            statusColor: "bg-[#F3F4F6] border border-[#E5E7EB] text-[#314158]",
+            score: "Progress: 60%",
+            iconBg: "linear-gradient(135deg, rgba(0, 0, 0, 0.00) 0%, #FFD6A7 100%)",
+            icon: <Clock className="w-6 h-6 text-[#334155]" />,
+            action: "Lanjutkan",
+          },
+        ]);
+      } catch (err) {
+        // ignore and keep defaults
+      }
+    };
+
+    load();
+  }, []);
+
+  function humanizeDate(dateStr: string) {
+    try {
+      const d = new Date(dateStr);
+      const diff = Date.now() - d.getTime();
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      if (days === 0) return "Hari ini";
+      if (days === 1) return "1 hari yang lalu";
+      return `${days} hari yang lalu`;
+    } catch (e) {
+      return "-";
+    }
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#E6F3FF] to-[#F8FBFF] flex items-center justify-center p-4 md:p-8">
