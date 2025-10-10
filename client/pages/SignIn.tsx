@@ -32,7 +32,7 @@ export default function SignIn() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-4 md:p-8">
+    <div className="min-h-screen bg-[#89B0C7] flex items-center justify-center p-4 md:p-6 lg:p-8">
       <div className="w-full max-w-[1000px] bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row border border-[#E8EEF5]">
         {/* Left side - Form */}
         <div className="w-full md:w-[55%] p-8 md:p-10 lg:p-12 flex flex-col">
