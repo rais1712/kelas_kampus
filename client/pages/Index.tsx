@@ -359,7 +359,9 @@ export default function Index() {
                 <h3 className="text-2xl font-semibold text-black">Kelas Kampus</h3>
                 <p className="text-base text-black/55">Descriptive line about what your company does.</p>
                 <div className="flex items-center gap-6">
-                  {/* ikon-ikon sosmed */}
+                  <a href="#" aria-label="Facebook" className="w-8 h-8 rounded-full bg-[#1877F2] flex items-center justify-center text-white text-sm font-semibold">f</a>
+                  <a href="#" aria-label="Instagram" className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#515BD4] flex items-center justify-center text-white text-sm font-semibold">ig</a>
+                  <a href="#" aria-label="Twitter" className="w-8 h-8 rounded-full bg-[#1DA1F2] flex items-center justify-center text-white text-sm font-semibold">t</a>
                 </div>
               </div>
 
