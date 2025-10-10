@@ -112,8 +112,12 @@ export default function SignUp() {
           </form>
         </div>
 
-        <div className="hidden md:block w-[45%] relative">
-          <img src="https://api.builder.io/api/v1/image/assets/TEMP/47deff871a056c6d8b24f4af0e03461085f838ae?width=1230" alt="Student studying" className="w-full h-full object-cover" />
+        <div className="hidden lg:flex lg:w-[40%] items-center justify-center pr-6">
+          <img
+            src="https://api.builder.io/api/v1/image/assets/TEMP/47deff871a056c6d8b24f4af0e03461085f838ae?width=800"
+            alt="Student studying"
+            className="w-[340px] h-[220px] object-cover rounded-xl shadow-lg"
+          />
         </div>
       </div>
     </div>
