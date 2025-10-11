@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,14 +48,12 @@ export default function Profile() {
 
   const handleSave = async () => {
     try {
-      // attempt to upsert profile row
       const userId = profile?.user?.id ?? profile?.id ?? null;
       if (!userId) throw new Error("User ID not found");
 
       const payload: any = { id: userId, full_name: fullName, phone, school, updated_at: new Date() };
       await supabase.from("profiles").upsert(payload, { returning: "minimal" });
 
-      // update local state
       setProfile((p: any) => {
         const copy = { ...p };
         if (copy.user) copy.user.user_metadata = { ...(copy.user.user_metadata || {}), full_name: fullName };
@@ -74,7 +72,7 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#E6F3FF] to-[#F8FBFF] flex items-start justify-center p-6 md:p-12">
-      <div className="w-full max-w-[1100px] mt-8 bg-transparent">
+      <div className="w-full max-w-[1280px] mt-8">
         <div className="text-center mb-6">
           <h2 className="text-[28px] md:text-[30px] font-bold text-[#1D293D]">Profil Akun</h2>
           <p className="text-[13px] text-[#62748E]">Kelola informasi akunmu dan preferensi pengguna.</p>
@@ -139,7 +137,7 @@ export default function Profile() {
 
           <div className="space-y-3">
             <button className="w-full text-left flex items-start gap-3 p-3 rounded-md hover:bg-gray-50">
-              <div className="w-9 h-9 rounded-md bg-[#EFF6FF] flex items-center justify-center">����</div>
+              <div className="w-9 h-9 rounded-md bg-[#EFF6FF] flex items-center justify-center">🔒</div>
               <div>
                 <div className="font-semibold text-sm text-[#1D293D]">Ganti Password</div>
                 <div className="text-xs text-[#62748E]">Ubah kata sandi akun Anda</div>
