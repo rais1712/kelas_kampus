@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ChevronDown, FileText, CheckCircle, Clock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,6 @@ export default function Dashboard() {
   const [tryoutCount, setTryoutCount] = useState<number | null>(null);
 
   useEffect(() => {
-    // Check session via backend placeholder endpoint
     const load = async () => {
       try {
         const token = localStorage.getItem("sb_token");
@@ -29,15 +28,15 @@ export default function Dashboard() {
           return;
         }
 
-        // fetch tryout count (results table) and recent activities (activities or tryouts)
+        // try to fetch counts and demo activities (placeholders)
         try {
-          const respCount = await fetch("/api/fake-count");
+          await fetch("/api/fake-count");
         } catch (e) {
           // ignore
         }
 
         try {
-          const activitiesResp = await fetch("/api/demo");
+          await fetch("/api/demo");
         } catch (e) {
           // ignore
         }
