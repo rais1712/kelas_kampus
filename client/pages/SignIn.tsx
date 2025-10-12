@@ -32,12 +32,12 @@ export default function SignIn() {
   };
 
   return (
-    <div className="min-h-screen bg-[#89B0C7] flex items-center justify-center p-4 md:p-6 lg:p-8">
-      <div className="w-full max-w-[1000px] bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row border border-[#E8EEF5]">
+    <div className="h-screen bg-[#89B0C7] flex items-center justify-center p-8 overflow-hidden">
+      <div className="w-full max-w-[1000px] h-[90vh] bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row border border-[#E8EEF5]">
         {/* Left side - Form */}
-        <div className="w-full md:w-[55%] p-8 md:p-10 lg:p-12 flex flex-col">
+        <div className="w-full md:w-[55%] p-10 flex flex-col overflow-y-auto">
           {/* Logo */}
-          <div className="flex items-center gap-2 mb-8 md:mb-10">
+          <div className="flex items-center gap-2 mb-8">
             <div className="w-[34px] h-[34px] rounded-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center">
               <div className="w-3 h-3 bg-white rounded-full"></div>
             </div>
@@ -45,7 +45,7 @@ export default function SignIn() {
           </div>
 
           {/* Heading */}
-          <h1 className="text-[28px] md:text-[36px] font-bold text-black mb-2 leading-tight">
+          <h1 className="text-[36px] font-bold text-black mb-2 leading-tight">
             Selamat Datang
           </h1>
           <p className="text-[13px] text-black/75 mb-6">
@@ -72,7 +72,7 @@ export default function SignIn() {
               />
             </div>
 
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-2">
                 <Checkbox
                   id="remember"
@@ -106,31 +106,25 @@ export default function SignIn() {
             <Button
               type="button"
               onClick={() => { window.location.href = '/api/auth/google?redirect_to=' + encodeURIComponent(window.location.origin + '/auth/callback'); }}
-              className="w-full h-[48px] rounded-[10px] bg-[#89B1C7] hover:bg-[#89B1C7]/90 text-white text-[15px] font-medium"
+              className="w-full h-[48px] rounded-[10px] bg-[#89B1C7] hover:bg-[#89B1C7]/90 text-white text-[15px] font-medium mb-8"
             >
               Masuk dengan Akun Google
             </Button>
 
-            <div className="mt-auto pt-6 text-center md:hidden">
-              <p className="text-[12px]">
+            <div className="text-center">
+              <p className="text-[13px]">
                 Belum punya akun? <Link to="/signup" className="font-bold text-[#295782]">Daftar Sekarang</Link>
               </p>
             </div>
           </form>
-
-          <div className="mt-6 hidden md:flex items-center justify-start">
-            <p className="text-[13px]">
-              Belum punya akun? <Link to="/signup" className="font-bold text-[#295782]">Daftar Sekarang</Link>
-            </p>
-          </div>
         </div>
 
-        {/* Right side - Image (reduced to avoid vertical overflow) */}
-        <div className="hidden lg:flex lg:w-[40%] items-center justify-center pr-6">
+        {/* Right side - Image */}
+        <div className="hidden lg:flex lg:w-[45%] items-center justify-center p-6 bg-gradient-to-br from-[#89B0C7]/5 to-[#89B1C7]/10">
           <img
             src="https://api.builder.io/api/v1/image/assets/TEMP/47deff871a056c6d8b24f4af0e03461085f838ae?width=800"
             alt="Student studying"
-            className="w-[340px] h-[220px] object-cover rounded-xl shadow-lg"
+            className="w-full max-w-[380px] h-auto object-cover rounded-xl shadow-lg"
           />
         </div>
       </div>
